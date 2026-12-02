@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: db-warden-restore-drill
+spec:
+  schedule: "0 3 * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: db-warden
+              image: ghcr.io/markankamaransheogarat-sys/db-warden:0.1.0
+              args: ["audit-sample", "--cache-hit", "0.99", "--lag-sec", "0.1"]

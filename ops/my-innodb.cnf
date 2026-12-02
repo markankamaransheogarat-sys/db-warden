@@ -1,0 +1,20 @@
+[mysqld]
+# Production InnoDB & Replication Tuning (MySQL 8.0)
+innodb_buffer_pool_size = 1G
+innodb_log_file_size = 256M
+innodb_flush_log_at_trx_commit = 1
+innodb_flush_method = O_DIRECT
+innodb_lock_wait_timeout = 10
+
+# Crash-safe binary logging for PITR & Read Replicas
+server_id = 101
+log_bin = mysql-bin
+binlog_format = ROW
+gtid_mode = ON
+enforce_gtid_consistency = ON
+binlog_expire_logs_seconds = 604800
+
+# Slow query forensics
+slow_query_log = 1
+long_query_time = 0.5
+log_queries_not_using_indexes = 1
